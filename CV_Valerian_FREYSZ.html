@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vfreysz.github.io/CV_html/CV_Valerian_FREYSZ.html" />
 <meta property="og:type" content="profile" />
 <style>
-  /* CV Valerian Freysz — modèle « Trajectoire » */
+  /* CV Valerian Freysz — modèle « Trajectoire », CV de référence en une page (version longue : CV_Valerian_FREYSZ_complet.html) */
   /* Polices Geist et Geist Mono (Vercel, licence SIL OFL 1.1), sous-ensemble latin, intégrées
      pour que la page ne dépende d’aucun serveur extérieur. */
   @font-face { font-family: 'Geist'; font-style: normal; font-weight: 300 700; font-display: swap;
@@ -375,6 +375,83 @@
     .rea-fl::before { left: .7mm; right: 1.8mm; height: .45mm; margin-top: -.225mm; }
     .rea-fl::after { right: .6mm; margin-top: -1mm; border-width: 1mm 0 1mm 1.4mm; }
   }
+
+  /* ===== Version courte : la boucle en figure centrale ===== */
+  .seg .lbl { align-self: center; padding: 0 6px 0 9px; color: var(--muted); }
+  .btn-pdf { white-space: nowrap; }
+  .kpis + section { margin-top: 34px; }
+  .profile { font-size: 17.5px; line-height: 1.5; color: var(--text); max-width: 62ch; text-wrap: balance; }   /* pas de mot seul en fin d'accroche */
+  .profile strong { display: block; margin-bottom: 2px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .kpi { flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 15px 14px 14px; text-align: center; }
+  .kpi span { max-width: 24ch; }
+  .kpi:nth-child(1) b, .kpi:nth-child(2) b { color: var(--photo-ink); } .kpi:nth-child(3) b { color: var(--text); } .kpi:nth-child(4) b { color: var(--ia); }
+  .grp li a { border-bottom: 1px solid var(--line); } .grp li a:hover { color: var(--photo-ink); border-color: var(--photo); }
+  .cols { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+  .list a { border-bottom: 1px solid var(--line); }
+  .list a:hover { color: var(--photo-ink); border-color: var(--photo); }
+
+  /* Quatre maillons de même hauteur, reliés par des flèches ; chaque flèche prend la couleur de son arrivée */
+  .boucle { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); }
+  .maillon { padding: 11px 13px 12px; }
+  .maillon h3 { font-size: 14.5px; min-height: 2.6em; }
+  .maillon p { font-size: 12.6px; line-height: 1.47; }
+  .fl { position: relative; }
+  .fl[data-track="sim"] { --c: var(--sim); } .fl[data-track="elec"] { --c: var(--elec); } .fl[data-track="photo"] { --c: var(--photo); }
+  .fl::before { content: ""; position: absolute; top: 50%; left: 3px; right: 8px; height: 2px; margin-top: -1px; background: var(--c); }
+  .fl::after { content: ""; position: absolute; top: 50%; right: 2px; margin-top: -5px; border: 5px solid transparent; border-right: 0; border-left: 7px solid var(--c); }
+  .fl.bi::before { left: 8px; }
+  .fl.bi i { position: absolute; top: 50%; left: 2px; margin-top: -5px; border: 5px solid transparent; border-left: 0; border-right: 7px solid var(--c); }
+  /* Les agents IA ferment la boucle sous chaque maillon : l'outil validé descend vers eux, ils remontent
+     construire le suivant. Mêmes colonnes que la boucle, une double flèche au milieu de chaque maillon. */
+  .prises { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); }
+  .prises span { position: relative; height: 22px; background: linear-gradient(var(--ia), var(--ia)) center / 2px calc(100% - 10px) no-repeat; }
+  .prises span:nth-child(1) { grid-column: 1; } .prises span:nth-child(2) { grid-column: 3; }
+  .prises span:nth-child(3) { grid-column: 5; } .prises span:nth-child(4) { grid-column: 7; }
+  .prises span::before, .prises span::after { content: ""; position: absolute; left: 50%; margin-left: -5px; border: 5px solid transparent; }
+  .prises span::before { top: 0; border-top: 0; border-bottom: 7px solid var(--ia); }
+  .prises span::after { bottom: 0; border-bottom: 0; border-top: 7px solid var(--ia); }
+  .agents { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 7px 14px; border: 1.5px solid #A8CBE4;
+    border-radius: 12px; background: #F1F7FC; white-space: nowrap; font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ia); }
+  .agents b { padding: 3px 10px; border-radius: 999px; background: var(--ia); color: #fff; font-weight: 500; letter-spacing: .1em; }
+  .hors-boucle { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2.1fr); column-gap: 18px; align-items: center; margin-top: 24px; }
+  .hors-boucle > p { margin-top: 0; }
+  @media screen and (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; } .kpi + .kpi { border-top: 0; border-left: 0; }
+    .kpi:nth-child(even) { border-left: 1px solid var(--line); } .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .boucle { grid-template-columns: 1fr; }
+    .fl { height: 22px; }
+    .fl::before { top: 2px; bottom: 8px; left: 50%; right: auto; width: 2px; height: auto; margin: 0 0 0 -1px; }
+    .fl::after { top: auto; bottom: 2px; right: auto; left: 50%; margin: 0 0 0 -5px; border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--c); }
+    .fl.bi::before { top: 8px; left: 50%; }
+    .fl.bi i { top: 2px; left: 50%; margin: 0 0 0 -5px; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--c); }
+    .prises { display: none; }
+    .agents { margin-top: 10px; flex-wrap: wrap; justify-content: flex-start; gap: 5px 12px; white-space: normal; }
+    .hors-boucle { grid-template-columns: 1fr; row-gap: 5px; margin-top: 14px; }
+  }
+  @media screen and (max-width: 480px) { .seg .lbl { display: none; } }
+  @media print {
+    .kpis { margin-top: 3.8mm; } .kpis + section { margin-top: 3.8mm; } .cols { margin-top: 4.4mm; } .xp { padding-bottom: 3.2mm; }
+    .kpi { gap: .6mm; padding: 1.8mm 2.5mm 1.6mm; }
+    .profile { font-size: 9.2pt; line-height: 1.4; margin-top: 1.8mm; max-width: none; } .profile strong { display: inline; }
+    .links { margin-top: 2mm; }
+    .cols > div:first-child { width: calc((100% - 7mm) * .69); }
+    .cols > div:last-child { width: calc((100% - 7mm) * .31); }
+    .boucle { grid-template-columns: minmax(0, 1fr) 4mm minmax(0, 1fr) 4mm minmax(0, 1fr) 4mm minmax(0, 1fr); break-inside: avoid; }
+    .maillon { padding: 1.6mm 2.2mm 1.8mm; }
+    .maillon h3 { font-size: 8.4pt; } .maillon p { font-size: 7.2pt; line-height: 1.36; }
+    .fl::before { left: .5mm; right: 1.4mm; height: .45mm; margin-top: -.225mm; }
+    .fl::after { right: .3mm; margin-top: -1mm; border-width: 1mm 0 1mm 1.4mm; }
+    .fl.bi::before { left: 1.4mm; } .fl.bi i { left: .3mm; margin-top: -1mm; border-width: 1mm 1.4mm 1mm 0; }
+    .prises { grid-template-columns: minmax(0, 1fr) 4mm minmax(0, 1fr) 4mm minmax(0, 1fr) 4mm minmax(0, 1fr); }
+    .prises span { height: 3.8mm; background-size: .45mm calc(100% - 2mm); }
+    .prises span::before { margin-left: -1mm; border-width: 0 1mm 1.4mm; } .prises span::after { margin-left: -1mm; border-width: 1.4mm 1mm 0; }
+    .agents { gap: 4mm; padding: 1.3mm 3mm; border-width: .35mm; border-radius: 2.2mm; font-size: 6pt; break-inside: avoid; }
+    .agents b { padding: .5mm 1.8mm; }
+    .hors-boucle { column-gap: 4mm; margin-top: 3mm; }
+  }
 </style>
 </head>
 <body>
@@ -391,6 +468,8 @@
   const shared = {
     name: "Valerian Freysz",
     photo: "images/valerian_freysz_photo.jpg",
+    scholar: "",   /* adresse du profil Google Scholar ; vide : le lien n'est pas affiché */
+    pagePublications: "https://vfreysz.github.io/CV_html/publications.html",   /* publications.html, fabriquée par ce script */
     links: [
       { label: "vfreysz.github.io", url: "https://vfreysz.github.io" },
       { label: "linkedin.com/in/valerian-freysz", url: "https://www.linkedin.com/in/valerian-freysz" },
@@ -399,6 +478,7 @@
     articles: [
       { year: 2026, authors: "M. Ghawas, O. Zurita-Miranda, V. Freysz, L. Pontagnier, E. Cormier, G. Santarelli, E. Freysz", title: "Fiber optical parametric oscillator pumped by a wavelength-tunable bursted GHz frequency comb", venue: "Optics Letters", ref: "51(17), 4757", doi: "10.1364/OL.604498", isNew: true },
       { year: 2026, authors: "S. Vidal, V. Freysz, M. Zambelli, Y. Leventoux, R. Jamier, P. Roy, K. Wondraczek, M. Castaing", title: "High-energy nanosecond pulse extraction in a 40 µm core REPUSIL erbium-doped PM fiber: modeling and experiment", venue: "Applied Optics", ref: "65(23), 7979", doi: "10.1364/AO.608109", isNew: true },
+      { year: 2025, authors: "S. Vidal, V. Freysz, D. Bonaudo, D. Lupinski, M. Castaing", title: "Free-running operation of a semi-monolithic LBO-based resonant cavity for high-power continuous-wave second-harmonic generation", venue: "Applied Optics", ref: "64(27), 8005", doi: "10.1364/AO.573796", isNew: true },
       { year: 2025, authors: "M. Ghawas, O. Zurita-Miranda, V. Freysz, E. Freysz", title: "Experimental and numerical study of a broadly tunable fiber optical parametric oscillator", venue: "Results in Optics", ref: "21, 100864", doi: "10.1016/j.rio.2025.100864", isNew: true },
       { year: 2024, authors: "B. Leconte, Y. Leventoux, R. Dauliat, V. Freysz, S. Vidal, M. Castaing, S. Février, K. Wondraczek, R. Jamier, P. Roy", title: "1.8 mJ pulses at 1560 nm based on a 55 µm core pure-erbium-doped VLMA fiber", venue: "Optics Letters", ref: "49(21), 6293", doi: "10.1364/OL.538256" },
       { year: 2023, authors: "A. Grande, D. Darwich, V. Freysz, J. Boullet, E. Cormier", title: "Sub-100 fs all-fiber polarization maintaining widely tunable laser at 2 µm", venue: "Optics Letters", ref: "48(20), 5237", doi: "10.1364/OL.502511" },
@@ -409,6 +489,7 @@
     ],
     conferences: [
       { year: 2026, authors: "S. Vidal, V. Freysz, M. Zambelli, Y. Leventoux, R. Jamier, P. Roy, K. Wondraczek, M. Castaing", title: "High-energy nanosecond amplifier based on a REPUSIL-synthesized large mode area PM erbium-doped fiber", venue: "EPJ Web of Conferences", ref: "393, 05003", doi: "10.1051/epjconf/202639305003", isNew: true },
+      { year: 2026, authors: "S. Vidal, V. Freysz, D. Bonaudo, D. Lupinski, M. Castaing", title: "Towards fully monolithic LBO cavities for robust high-power continuous-wave second-harmonic generation", venue: "EPJ Web of Conferences", ref: "393, 04003", doi: "10.1051/epjconf/202639304003", isNew: true },
       { year: 2025, authors: "G. Machinet, C. Vinçont, C. Pierre, V. Freysz, S. Vidal, M. Castaing, F. Niebler, P. Wagner", title: "Highly energetic sub-250 ps all-polarization-maintaining fiber laser for miniSLR® application", venue: "ICSO 2024, Proc. SPIE", ref: "", doi: "10.1117/12.3075179", isNew: true },
       { year: 2024, authors: "A. Abou Khalil, V. Freysz, K. Armengaud, C. Pierre, M. Castaing", title: "Femtosecond laser writing of fiber Bragg grating within a PM active fiber for 1535 nm all-fiber laser demonstration", venue: "Advanced Photonics Congress (BGPP)", ref: "BW2A.5", doi: "10.1364/BGPP.2024.BW2A.5", isNew: true },
       { year: 2024, authors: "B. Leconte, P. Roy, R. Dauliat, R. Jamier, V. Freysz, S. Vidal, M. Castaing, S. Février, Y. Leventoux, K. Wondraczek, S. Vergnole", title: "55 µm core ytterbium-free erbium-doped VLMA fiber manufactured by REPUSIL technology", venue: "Photonics West, Fiber Lasers XXI, Proc. SPIE", ref: "", doi: "10.1117/12.3001612", isNew: true },
@@ -418,6 +499,7 @@
       { year: 2022, authors: "V. Freysz, E. Freysz", title: "Femtosecond OPO pumped by a high power ytterbium rod-type fiber laser mode locked at harmonic repetition rates", venue: "EPJ Web of Conferences", ref: "267, 02040", doi: "10.1051/epjconf/202226702040", isNew: true },
       { year: 2021, authors: "M. Ghawas, L. Müller, V. Freysz, E. Freysz", title: "Self-mode locked ytterbium rod-type fiber laser yielding bandwidth limited and tunable picosecond pulses up to 25 W at 78 MHz", venue: "OSA Laser Congress (ASSL, LAC)", ref: "JTu1A.6", doi: "10.1364/ASSL.2021.JTu1A.6", isNew: true },
       { year: 2021, authors: "H. Ye, V. Freysz, R. Bello-Doua, L. Pontagnier, G. Santarelli, E. Cormier, E. Freysz", title: "Highly tunable, multi-GHz repetition rate optical parametric oscillator driven by an electro-optic comb", venue: "CLEO/Europe-EQEC", ref: "", doi: "10.1109/CLEO/Europe-EQEC52157.2021.9542446", isNew: true },
+      { year: 2020, authors: "S. Kumar, A. Nivedan, A. Singh, M. Tondusson, J. Degert, E. Abraham, V. Freysz, E. Freysz", title: "Ultrafast, broadband and tunable THz reflector based on high resistivity silicon", venue: "IRMMW-THz 2020", ref: "", doi: "10.1109/IRMMW-THz46771.2020.9370950", isNew: true },
       { year: 2019, authors: "D. Mataja, V. Freysz, E. Freysz", title: "Multiple-soliton induced by long and short range interactions in large mode area ytterbium fiber laser", venue: "OSA Laser Congress (ASSL, LAC, LS&C)", ref: "JTh3A.33", doi: "10.1364/ASSL.2019.JTh3A.33" },
       { year: 2019, authors: "D. Mataja, V. Freysz, E. Freysz", title: "Characteristics and performances of a femtosecond OPO synchronously pumped by a harmonic mode-locked large mode area ytterbium fiber laser oscillator", venue: "OSA Laser Congress (ASSL, LAC, LS&C)", ref: "JW2A.26", doi: "10.1364/ASSL.2019.JW2A.26", isNew: true },
       { year: 2019, authors: "V. Freysz, G. Amiard-Hudebine, Y. Zaouter, E. Freysz", title: "Compact and versatile OPG-OPA based on a periodically poled nonlinear crystal pumped by femtosecond ytterbium fiber laser", venue: "Photonics West, Proc. SPIE", ref: "", doi: "10.1117/12.2505769" }
@@ -425,33 +507,38 @@
   };
 
   const nArt = String(shared.articles.length), nConf = String(shared.conferences.length);
-  const skillTools = ["COMSOL", "Fiberdesk", "NgSpice", "KiCad", "FreeCAD", "MPLAB", "Qt", "Git", "eLabFTW"];
-  const skillLangs = ["Julia", "Python", "C", "Fortran", "Matlab", "Modelica", "HTML/CSS/JS", "LaTeX"];
+  /* Revues, de la plus fréquente à la moins fréquente : « Optics Letters (4), Optics Express (2), … » */
+  const revues = (() => {
+    const n = new Map();
+    shared.articles.forEach(a => n.set(a.venue, (n.get(a.venue) || 0) + 1));
+    return [...n].sort((a, b) => b[1] - a[1]).map(([v, k]) => `<em>${v}</em>${k > 1 ? " (" + k + ")" : ""}`).join(", ");
+  })();
+  const confsCitees = "CLEO/Europe-EQEC, Photonics West, OSA Laser Congress, ICSO";
+  const skillLangs = ["Julia", "Python", "C", "Fortran", "Matlab"];
+  const skillTools = ["COMSOL", "Fiberdesk", "KiCad", "FreeCAD"];
 
   /* ============================== FRANÇAIS ============================== */
   const fr = {
     lang: "fr",
     pageTitle: "Valerian Freysz – CV",
     updated: "Décembre 2026",
-    title: "Docteur · Ingénieur R&D · Lasers ultrarapides & IA pour la R&D",
-    statement: "Lasers ultrarapides & IA appliquée à la R&D",
     location: "Talence (Bordeaux), France",
-    profile:
-      "Docteur et ingénieur R&D en lasers ultrarapides, j’applique une méthodologie de recherche à l’IA pour concevoir et industrialiser des systèmes physiques à la frontière. Mon fil conducteur : digérer la littérature par RAG, bâtir des simulations couplées validées, construire dessus métrologie, logiciels d’acquisition, firmwares et API, puis brancher chaque outil sur des agents spécialisés (locaux souverains et frontière) pour pousser les lasers à leurs limites.",
-    keywords: ["lasers femtosecondes", "RAG scientifique", "simulation couplée SSFM/GNLSE", "métrologie & acquisition", "firmwares & API", "agents MCP locaux & frontière"],
+    /* Accroche choisie par Valérian le 2026-12-03, fin comprise (sa formulation). Pour en comparer d'autres,
+       ajouter des entrées b, c… : les boutons de choix reviennent d'eux-mêmes en haut de page. */
+    profiles: {
+      a: "Pendant des années, j’ai conçu des lasers femtosecondes. Aujourd’hui, je conçois aussi ce qui les conçoit avec moi : des agents IA confrontés à l’état de l’art, à la physique et à la mesure."
+    },
     stats: [
       { value: "14", unit: "ans", label: "de R&D académique et industrielle" },
-      { value: nArt, unit: "", label: "articles dans des revues à comité de lecture" },
-      { value: nConf, unit: "", label: "communications en conférences internationales" }
+      { value: "6", unit: "", label: "lasers femtosecondes livrés en deux ans" },
+      { value: nArt, unit: "", label: "articles à comité de lecture · " + nConf + " communications" },
+      { value: "1&nbsp;190", unit: "", label: "publications interrogeables par mes agents IA" }
     ],
     ui: {
       role: "Docteur · Ingénieur R&D", track1: "Lasers ultrarapides", track2: "IA appliquée à la R&D",
-      experience: "Expérience", achievements: "Dernières réalisations marquantes à Alphanov · assistées par des agents IA", expertise: "Expertise · Chaîne R&D", stack: "Environnement technique", education: "Formation",
-      misc: "Langues & intérêts", publications: "Publications", journals: "Revues à comité de lecture",
-      teachingSuffix: "(enseignement)", portrait: "Portrait de",
-      relPhys: "modèle ↔ expérience", relRet: "OUTILS → AGENTS MCP",
-      confs: n => `${n} communications en conférences internationales`,
-      confsPrint: "liste complète sur vfreysz.github.io",
+      experience: "Expérience", stack: "Environnement technique", education: "Formation & langues",
+      misc: "Langues", publications: "Publications", portrait: "Portrait de",
+      pubRevues: "Revues", pubConfs: "Conférences", pubFull: "Liste complète, avec DOI :", pubLien: "page Publications",
       pdfAlert: "Pour obtenir un PDF propre :\n\n" +
                 "• Destination : choisissez « Enregistrer au format PDF ».\n" +
                 "   Évitez « Microsoft Print to PDF » : les liens disparaissent et la mise en page se décale.\n" +
@@ -459,86 +546,60 @@
                 "• Cochez « Graphiques d’arrière-plan » pour conserver les couleurs.\n" +
                 "• Marges : « Par défaut »."
     },
-    cyclePillars: [
-      { id: "01", track: "ia", title: "Connaissance & IA", role: "Socle",
-        tags: ["RAG scientifique évalué", "Agents spécialisés (MCP)", "LLM locaux souverains", "Modèles frontière", "Gouvernance & stratégie IA"] },
-      { id: "02", track: "sim", title: "Simulation physique", role: "Modélisation",
-        tags: ["Sous-modèles validés", "Solveurs SSFM / GNLSE", "EDP couplées", "Volumes finis", "Multiphysique (CFD, radiatif)"] },
-      { id: "03", track: "elec", title: "Métrologie & contrôle", role: "Validation",
-        tags: ["Banc OLCR", "Autocorrélation", "Logiciels d’acquisition", "Firmwares bas/haut niveau", "API & pilotage", "Lock-in & temps réel"] },
-      { id: "04", track: "photo", title: "Lasers ultrarapides", role: "Systèmes",
-        tags: ["Oscillateurs fs/ps tout-fibre PM", "NALM / NPR / ANDi", "CPA & auto-similaire", "Fibres VLMA erbium", "OPO / OPA", "Optique non linéaire"] }
-    ],
+    boucle: {
+      titre: "La boucle R&D · de la littérature au produit livré",
+      agents: "Agents IA",
+      rendu: "↓ chaque outil validé leur est rendu (MCP)", construit: "↑ ils construisent le suivant",
+      maillons: [
+        { track: "ia", tag: "01 · Connaissance", title: "La littérature photonique, interrogeable",
+          text: "1&nbsp;190 publications, équations comprises, citées à la page (RAG). Sur 256 questions de référence, la bonne source sort dans les dix premières réponses 9 fois sur 10." },
+        { track: "sim", tag: "02 · Simulation", title: "Les lasers simulés, puis validés",
+          text: "Bibliothèque Julia, jusqu’à 48 fois plus rapide sur GPU : propagation non linéaire, amplificateurs, NALM, CPA. 260 valeurs de contrôle tirées de sources indépendantes." },
+        { track: "elec", tag: "03 · Mesure &amp; pilotage", title: "Le laser confronté au modèle",
+          text: "Les composants que la simulation juge critiques sont mesurés sur des bancs maison (OLCR, profilage ISO&nbsp;11146). Le laser construit est ensuite comparé à la simulation." },
+        { track: "photo", tag: "04 · Lasers &amp; produits", title: "Six lasers femtosecondes livrés en deux ans",
+          text: "Lasers biphoton (1&nbsp;560&nbsp;nm) et sources GHz sur mesure. Le biphoton, de l’optique au logiciel : API C et Python, protocole des cartes réécrit en Rust, vérifié octet pour octet sur 6&nbsp;552 cas." }
+      ],
+      production: { track: "prod", tag: "Production · en service",
+        title: "SOFIA : toute la production des cordons fibrés dans un seul logiciel",
+        text: "Sur chaque poste de l’atelier, une seule étape pour l’opérateur, là où il changeait de PC, renommait des fichiers et découpait des photos. Le système qualité ISO&nbsp;9001 est automatisé : fichiers rangés au bon endroit, rapports de test générés, traçabilité complète. Plus de 3&nbsp;000 tests automatisés." }
+    },
     experience: [
       { role: "Ingénieur R&D — Lasers ultrarapides & IA", org: "Alphanov", place: "Talence", dates: "Août 2021 – aujourd’hui",
         groups: [
-          { track: "photo", label: "Lasers ultrarapides, simulation & instrumentation", items: [
-            "<strong>Industrialisation NALM</strong> — Oscillateurs femtosecondes tout-fibre PM sans SESAM (1550 nm, figure-en-8), de la preuve de concept à la production : architecture de référence des stations LMS d’Alphanov ; transposition en cours à 1030 nm.",
-            "<strong>Sources sur mesure</strong> — Lasers ps/fs qualifiés : sources GHz à 1,5 µm (procédés silicium), systèmes sur mesure pour le test de circuits dans le silicium et microscopie multiphotonique.",
-            "<strong>Concevoir, mesurer, confronter</strong> — La simulation (solveurs non linéaires couplés, validés sur la littérature) dimensionne la source et en désigne les paramètres critiques. Les composants sont alors caractérisés sur des bancs développés en interne (OLCR : dispersion et biréfringence des fibres et des CFBG, longueurs), pour que le laser construit colle au modèle et au besoin ; le laser est ensuite caractérisé à son tour et confronté à la simulation.",
-            "<strong>Encadrement technique</strong> — Pilotage d’une équipe pluridisciplinaire d’ingénieurs, de techniciens et de doctorants."
+          { track: "photo", label: "Lasers ultrarapides", items: [
+            "<strong>Oscillateurs NALM</strong> — Femtosecondes tout-fibre PM sans SESAM (1&nbsp;550&nbsp;nm), menés de la preuve de concept à la production : architecture de référence des stations LMS d’Alphanov ; transposition en cours à 1&nbsp;030&nbsp;nm.",
+            "<strong>Sources sur mesure</strong> — Lasers ps/fs qualifiés : sources GHz à 1,5 µm, test de circuits dans le silicium, microscopie multiphotonique.",
+            "<strong>Encadrement technique</strong> — Équipe de trois : une ingénieure, un ingénieur mécanicien, un technicien ; auparavant un doctorant."
           ]},
           { track: "ia", label: "IA appliquée à la R&D", items: [
-            "<strong>RAG scientifique interne</strong> — Mise en place d’une base de connaissance sur la littérature et les procédures de l’entreprise, utilisée comme socle vérifié pour construire et valider les modèles physiques.",
-            "<strong>Agents spécialisés &amp; outillage récursif</strong> — Orchestration de modèles frontière et locaux pour accélérer le développement des outils métier, puis exposition via MCP pour outiller en retour les équipes et les agents.",
-            "<strong>Infrastructure souveraine &amp; gouvernance</strong> — Lancement et dimensionnement du serveur LLM local (~100 collaborateurs), élaboration de la stratégie IA (classification des données, réversibilité, coût par tâche) et déploiement d’eLabFTW."
+            "<strong>Orchestration d’agents</strong> — Modèles de pointe et modèles locaux ; outils validés ouverts par MCP ; relectures indépendantes et tests avant toute mise en service.",
+            "<strong>IA locale et stratégie</strong> — Serveur LLM interne pour ~100 collaborateurs, livraison prévue fin 2026 : infrastructure et modèles choisis, chaque brique validée sur prototype. Stratégie IA : classification des données, réversibilité, coût par tâche."
           ]}
         ]},
-      { role: "Chercheur postdoctoral, puis ingénieur valorisation", org: "LOMA (CNRS – Université de Bordeaux)", place: "Talence", dates: "Nov. 2017 – Juil. 2021",
+      { role: "Postdoctorant, puis ingénieur valorisation", org: "LOMA (CNRS – Université de Bordeaux)", place: "Talence", dates: "Nov. 2017 – juil. 2021",
         groups: [
-          { track: "photo", label: "Optique non linéaire, lasers & instrumentation", items: [
-            "<strong>OPO haute cadence (GHz)</strong> — Conception d’OPO picosecondes et femtosecondes proche infrarouge (1400–1800 nm), pompés par peigne électro-optique ou verrouillage de modes harmonique (<em>Optics Letters</em>, 2021).",
-            "<strong>OPO &amp; OPA accordables</strong> — OPO femtoseconde (100 fs, 1300–2100 nm, PPLN) à cavité asservie et accord automatisé ; OPA double passage (250–450 fs, rendement 18–40 %).",
-            "<strong>Oscillateurs fibrés ANDi</strong> — Architectures femtosecondes (NPR), dont une version à fibre barreau en verrouillage de modes harmonique.",
-            "<strong>Électronique d’instrumentation</strong> — Photodétection transimpédance, lock-in double phase, autocorrélateur et synchronisation temps réel d’une chaîne laser (allumage moteurs aéronautiques).",
-            "<strong>Simulation numérique</strong> — Interaction paramétrique dans le PPLN ; dynamique THz (réflexion/transmission) dans le silicium photo-excité (<em>Optics Express</em>, 2022)."
+          { track: "photo", label: "", items: [
+            "<strong>OPO et OPA accordables</strong> — OPO femtoseconde (100 fs, 1&nbsp;300–2&nbsp;100 nm), OPO GHz pompé par peigne électro-optique (<a href=\"https://doi.org/10.1364/OL.421621\" target=\"_blank\" rel=\"noopener\"><em>Optics Letters</em>, 2021</a>), OPA double passage.",
+            "<strong>Oscillateurs fibrés et électronique</strong> — Oscillateurs femtosecondes ANDi ; photodétection, lock-in double phase, autocorrélateur, synchronisation temps réel."
           ]}
         ]},
-      { role: "Doctorant", org: "LaSIE (CNRS – Université de La Rochelle)", place: "La Rochelle", dates: "Oct. 2012 – Sept. 2016",
+      { role: "Doctorant", org: "LaSIE (CNRS – Université de La Rochelle)", place: "", dates: "Oct. 2012 – sept. 2016",
         groups: [
-          { track: "sim", label: "Modélisation multiphysique & calcul scientifique", items: [
-            "<strong>Réacteurs solaires</strong> — Modélisation physique et simulation numérique de la vapo-gazéification de la biomasse.",
-            "<strong>Solveurs multiphysiques</strong> — Développement de codes en milieux hétérogènes : CFD, transfert radiatif, équilibre thermodynamique, écoulements réactifs et frontières immergées."
+          { track: "sim", label: "", items: [
+            "<strong>Solveurs multiphysiques</strong> — Thèse sur les réacteurs solaires de gazéification de la biomasse : codes couplant CFD, transfert radiatif et écoulements réactifs."
           ]}
         ]}
     ],
-
-    achievements: {
-      rd: "R&D · du socle scientifique au produit", prod: "Production", base: "Socle commun",
-      cards: [
-        { track: "photo", tag: "Produit · livré en novembre 2026", title: "Laser femtoseconde biphoton, de la conception au lancement",
-          text: "Laser à 1&nbsp;560&nbsp;nm pour l’évaluation sécuritaire des puces, par absorption à deux photons. Conception (optique, mécanique, simulations) ; logiciel de pilotage complet : interface FR/EN, API C et Python, sécurités laser, protocole des cartes réécrit en Rust ; rapports de test, manuel, rendus 3D, vidéo et site web." },
-        { track: "elec", tag: "Instrumentation", title: "Profilage de faisceau et injection en fibre",
-          text: "Logiciel pour caméras infrarouges et visibles, mesures ISO&nbsp;11146 à l’état de l’art. Ce que les profileurs du commerce ne font pas : à partir du faisceau mesuré, choisir la lentille d’injection pour une fibre donnée (539 lentilles, 16 fibres, aberrations comprises), guider l’alignement des lignes à retard, superposer deux faisceaux." }
-      ],
-      foundation: [
-        { track: "ia", tag: "Connaissance", title: "RAG scientifique à l’état de l’art",
-          text: "Recherche agentique sur près de 1&nbsp;200 publications de photonique : extraction fidèle des équations, citations à la page, qualité évaluée sur un jeu de requêtes de référence. Base de connaissance à partir de laquelle sont construits et validés les codes de simulation." },
-        { track: "sim", tag: "Simulation", title: "Les lasers et leur physique, simulés et validés",
-          text: "Bibliothèque de simulation (Julia, CPU/GPU) : propagation non linéaire, amplificateurs Yb et Er, oscillateurs NALM, CPA, conversion de fréquence, interaction laser–silicium. Validée sur la littérature ; elle sert à concevoir les lasers, et les lasers produits sont confrontés en retour à la simulation. Ouverte aux agents par MCP, en version validée uniquement." }
-      ],
-      production: { track: "prod", tag: "En service · novembre 2026", title: "SOFIA : la production des cordons fibrés",
-        text: "Un seul logiciel remplace le classeur Excel de l’atelier, de l’affaire au cordon livré : mesures, inspection, conformité, relecture, rapports de test automatiques, statistiques, SAV.",
-        parts: [
-          ["Traçabilité ISO&nbsp;9001", "Chaque saisie signée, mesures jamais écrasées, journal chaîné, fichiers hachés (SHA-256), rapports figés et relus par une seconde personne."],
-          ["Exploitation", "Multi-postes, déployé sur serveur, sauvegarde chaque nuit ; plus de 3&nbsp;000 tests automatisés."],
-          ["IA", "Assistant MCP en lecture seule, prêt à interroger affaires, qualité et traçabilité."]
-        ]}
-    },
     skills: [
-      { title: "Langages", items: skillLangs },
-      { title: "IA & infrastructure", items: ["vLLM", "Ollama", "llama.cpp", "Qwen", "Qdrant", "RAG agentique", "Évaluation RAG", "MCP", "ROCm / CUDA", "Proxmox / LXC", "Claude Code"] },
-      { title: "Outils", items: skillTools }
+      { title: "Langages & outils", items: skillLangs.concat(skillTools) },
+      { title: "IA & infrastructure", items: ["vLLM", "llama.cpp", "Qdrant", "RAG agentique", "MCP", "Claude Code"] }
     ],
     education: [
       { title: "Doctorat en thermique et énergétique", org: "Université de La Rochelle", dates: "2012 – 2016" },
-      { title: "Master Mécanique et ingénieries", org: "Université Bordeaux 1", dates: "2008 – 2010" },
-      { title: "Licence de physique", org: "Université Bordeaux 1", dates: "2005 – 2008" }
+      { title: "Master Mécanique et ingénieries", org: "Université Bordeaux 1", dates: "2008 – 2010" }
     ],
-    teaching: { title: "Moniteur", org: "Université de La Rochelle", dates: "2013 – 2015",
-      text: "Opérations unitaires en bio-industries, physique industrielle appliquée aux biotechnologies, mécanique des solides indéformables." },
-    languages: ["Français — langue maternelle", "Anglais — courant (2 ans aux États-Unis)"],
-    interests: ["Football", "Course à pied", "Cyclisme", "Jeux vidéo compétitifs"]
+    languages: "Langues : anglais courant (deux ans aux <em style=\"font-style:normal;white-space:nowrap\">États-Unis</em>), français maternel"
   };
 
   /* ============================== ENGLISH ============================== */
@@ -546,25 +607,21 @@
     lang: "en",
     pageTitle: "Valerian Freysz – Resume",
     updated: "December 2026",
-    title: "R&D Engineer, PhD · Ultrafast Lasers & Applied AI for R&D",
-    statement: "Ultrafast lasers & applied AI for R&D",
     location: "Talence (Bordeaux), France",
-    profile:
-      "PhD R&D engineer in ultrafast lasers, applying research rigor to AI to design and industrialize physical systems at the frontier. My workflow closes a compounding loop: ingest literature via scientific RAG, build coupled literature-validated solvers, engineer metrology, acquisition software, firmware, and APIs on top, and connect every tool to specialist agents (sovereign local and frontier) to push lasers to their physical limits.",
-    keywords: ["femtosecond lasers", "scientific RAG", "coupled SSFM/GNLSE simulation", "metrology & acquisition", "firmware & APIs", "local & frontier MCP agents"],
+    profiles: {
+      a: "For years, I designed femtosecond lasers. Today I also design what designs them with me: AI agents confronted with the state of the art, physics and measurement."
+    },
     stats: [
       { value: "14", unit: "years", label: "in academic & industrial R&D" },
-      { value: nArt, unit: "", label: "peer-reviewed journal articles" },
-      { value: nConf, unit: "", label: "international conference papers" }
+      { value: "6", unit: "", label: "femtosecond lasers delivered in two years" },
+      { value: nArt, unit: "", label: "peer-reviewed articles · " + nConf + " conference papers" },
+      { value: "1,190", unit: "", label: "publications my AI agents can query" }
     ],
     ui: {
       role: "R&D Engineer, PhD", track1: "Ultrafast lasers", track2: "Applied AI for R&D",
-      experience: "Experience", achievements: "Latest key achievements at Alphanov · assisted by AI agents", expertise: "Expertise · R&D Stack", stack: "Technical stack", education: "Education",
-      misc: "Languages & interests", publications: "Publications", journals: "Peer-reviewed journals",
-      teachingSuffix: "", portrait: "Portrait of",
-      relPhys: "model ↔ experiment", relRet: "TOOLS → MCP AGENTS",
-      confs: n => `${n} international conference papers`,
-      confsPrint: "full list at vfreysz.github.io",
+      experience: "Experience", stack: "Technical stack", education: "Education & languages",
+      misc: "Languages", publications: "Publications", portrait: "Portrait of",
+      pubRevues: "Journals", pubConfs: "Conferences", pubFull: "Full list, with DOIs:", pubLien: "Publications page",
       pdfAlert: "For a clean PDF export:\n\n" +
                 "• Destination: choose “Save as PDF”.\n" +
                 "   Avoid “Microsoft Print to PDF”: links are lost and the layout shifts.\n" +
@@ -572,86 +629,60 @@
                 "• Tick “Background graphics” to preserve colours.\n" +
                 "• Margins: “Default”."
     },
-    cyclePillars: [
-      { id: "01", track: "ia", title: "Knowledge & AI", role: "Foundation",
-        tags: ["Evaluated scientific RAG", "Specialist agents (MCP)", "Sovereign local LLMs", "Frontier models", "AI governance & strategy"] },
-      { id: "02", track: "sim", title: "Physical simulation", role: "Modeling",
-        tags: ["Validated submodels", "SSFM / GNLSE solvers", "Coupled PDEs", "Finite volumes", "Multiphysics (CFD, radiative)"] },
-      { id: "03", track: "elec", title: "Metrology & control", role: "Validation",
-        tags: ["OLCR bench", "Autocorrelation", "Acquisition software", "Low-/high-level firmware", "APIs & control", "Lock-in & real-time"] },
-      { id: "04", track: "photo", title: "Ultrafast lasers", role: "Systems",
-        tags: ["All-PM-fiber fs/ps oscillators", "NALM / NPR / ANDi", "CPA & self-similar", "VLMA erbium fibers", "OPO / OPA", "Nonlinear optics"] }
-    ],
+    boucle: {
+      titre: "The R&D loop · from the literature to the delivered product",
+      agents: "AI agents",
+      rendu: "↓ every validated tool is handed back to them (MCP)", construit: "↑ they build the next one",
+      maillons: [
+        { track: "ia", tag: "01 · Knowledge", title: "The photonics literature, queryable",
+          text: "1,190 publications, equations included, cited to the page (RAG). On 256 reference questions, the right source comes up in the top ten answers 9 times out of 10." },
+        { track: "sim", tag: "02 · Simulation", title: "Lasers simulated, then validated",
+          text: "Julia library, up to 48 times faster on GPU: nonlinear propagation, amplifiers, NALM, CPA. 260 check values drawn from independent sources." },
+        { track: "elec", tag: "03 · Measurement &amp; control", title: "The laser checked against the model",
+          text: "Components flagged as critical by simulation are measured on in-house benches (OLCR, ISO&nbsp;11146 profiling). The built laser is then compared with the model." },
+        { track: "photo", tag: "04 · Lasers &amp; products", title: "Six femtosecond lasers delivered in two years",
+          text: "Biphoton lasers (1,560&nbsp;nm) and custom GHz sources. The biphoton, optics to software: C and Python APIs, board protocol rewritten in Rust, verified byte for byte on 6,552 cases." }
+      ],
+      production: { track: "prod", tag: "Production · in service",
+        title: "SOFIA: all fiber patch-cord production in one application",
+        text: "On every workshop station, a single step for the operator, who used to switch PCs, rename files and crop photos. The ISO&nbsp;9001 quality system is automated: files stored in the right place, test reports generated, full traceability. 3,000+ automated tests." }
+    },
     experience: [
       { role: "R&D Engineer — Ultrafast Lasers & AI", org: "Alphanov", place: "Talence", dates: "Aug. 2021 – present",
         groups: [
-          { track: "photo", label: "Ultrafast lasers, simulation & instrumentation", items: [
-            "<strong>NALM industrialization</strong> — Designed and industrialized SESAM-free, all-PM-fiber femtosecond oscillators (1550 nm, figure-8) from proof of concept to production: standard architecture across Alphanov’s LMS stations, with 1030 nm adaptation underway.",
-            "<strong>Custom sources</strong> — Delivered qualified ps/fs lasers: 1.5 µm GHz sources (silicon processing), custom systems for silicon/PCB testing, and multiphoton microscopy.",
-            "<strong>Design, measure, compare</strong> — Simulation (coupled nonlinear solvers, validated against the literature) sizes the source and identifies its critical parameters. Components are characterized on in-house benches (OLCR: dispersion and birefringence of fibers and CFBGs, lengths) so the built laser matches model and requirement; the laser is then characterized and compared with the simulation.",
-            "<strong>Technical leadership</strong> — Lead a multidisciplinary team of engineers, technicians, and PhD candidates."
+          { track: "photo", label: "Ultrafast lasers", items: [
+            "<strong>NALM oscillators</strong> — SESAM-free all-PM-fiber femtosecond oscillators (1,550&nbsp;nm), taken from proof of concept to production: reference design of Alphanov’s LMS stations; 1,030&nbsp;nm adaptation underway.",
+            "<strong>Custom sources</strong> — Qualified ps/fs lasers: 1.5 µm GHz sources, silicon circuit testing, multiphoton microscopy.",
+            "<strong>Technical leadership</strong> — Team of three: two engineers (one mechanical) and a technician; formerly a PhD candidate."
           ]},
           { track: "ia", label: "Applied AI for R&D", items: [
-            "<strong>Internal scientific RAG</strong> — Deployed a domain knowledge base over literature and company procedures, serving as a grounded foundation for building and validating physical models.",
-            "<strong>Specialist agents &amp; recursive tooling</strong> — Orchestrated frontier and local models to accelerate engineering tool development, then exposed them via MCP to equip specialist agents and teams.",
-            "<strong>Sovereign infrastructure &amp; governance</strong> — Initiated and sized the on-premise LLM server (~100 staff), formulated the company’s AI strategy (data classification, vendor reversibility, cost per task), and deployed eLabFTW."
+            "<strong>Agent orchestration</strong> — Frontier and local models; validated tools opened via MCP; independent reviews and tests before anything goes into service.",
+            "<strong>On-premise AI and strategy</strong> — In-house LLM server for ~100 staff, delivery due late 2026: infrastructure and models selected, every building block validated on prototypes. AI strategy: data classification, vendor reversibility, cost per task."
           ]}
         ]},
-      { role: "Postdoctoral Researcher, then Technology Transfer Engineer", org: "LOMA (CNRS – University of Bordeaux)", place: "Talence", dates: "Nov. 2017 – Jul. 2021",
+      { role: "Postdoc, then Technology Transfer Engineer", org: "LOMA (CNRS – University of Bordeaux)", place: "Talence", dates: "Nov. 2017 – Jul. 2021",
         groups: [
-          { track: "photo", label: "Nonlinear optics, lasers & instrumentation", items: [
-            "<strong>High-rate GHz OPOs</strong> — Built picosecond and femtosecond near-IR OPOs (1400–1800 nm) pumped by an electro-optic comb or harmonically mode-locked fiber laser (<em>Optics Letters</em>, 2021).",
-            "<strong>Tunable OPO &amp; OPA</strong> — Developed a cavity-locked, automatically tunable fs OPO (100 fs, 1300–2100 nm, PPLN) and a double-pass OPA (250–450 fs, 18–40% conversion efficiency).",
-            "<strong>ANDi fiber oscillators</strong> — Designed femtosecond fiber architectures (NPR), including a harmonically mode-locked rod-type fiber laser.",
-            "<strong>Instrumentation electronics</strong> — Built transimpedance photodetection, dual-phase lock-in amplifier, autocorrelator, and a real-time laser-chain synchronization module (aircraft engine ignition).",
-            "<strong>Numerical simulation</strong> — Modeled parametric interaction in PPLN and THz reflection/transmission dynamics in photo-excited silicon (<em>Optics Express</em>, 2022)."
+          { track: "photo", label: "", items: [
+            "<strong>Tunable OPOs and OPA</strong> — Femtosecond OPO (100 fs, 1,300–2,100 nm), GHz OPO pumped by an electro-optic comb (<a href=\"https://doi.org/10.1364/OL.421621\" target=\"_blank\" rel=\"noopener\"><em>Optics Letters</em>, 2021</a>), double-pass OPA.",
+            "<strong>Fiber oscillators and electronics</strong> — ANDi femtosecond oscillators; photodetection, dual-phase lock-in, autocorrelator, real-time synchronization."
           ]}
         ]},
-      { role: "PhD Researcher", org: "LaSIE (CNRS – La Rochelle University)", place: "La Rochelle", dates: "Oct. 2012 – Sept. 2016",
+      { role: "PhD Researcher", org: "LaSIE (CNRS – La Rochelle University)", place: "", dates: "Oct. 2012 – Sept. 2016",
         groups: [
-          { track: "sim", label: "Multiphysics modeling & scientific computing", items: [
-            "<strong>Solar reactors</strong> — Modeled and numerically simulated solar reactors for biomass steam gasification.",
-            "<strong>Multiphysics solvers</strong> — Developed codes for heterogeneous media: CFD, radiative transfer, thermodynamic equilibrium, reactive flows, and immersed boundaries."
+          { track: "sim", label: "", items: [
+            "<strong>Multiphysics solvers</strong> — Thesis on solar reactors for biomass gasification: codes coupling CFD, radiative transfer and reactive flows."
           ]}
         ]}
     ],
-
-    achievements: {
-      rd: "R&D · from scientific foundation to product", prod: "Production", base: "Common foundation",
-      cards: [
-        { track: "photo", tag: "Product · delivered November 2026", title: "Biphoton femtosecond laser, from design to launch",
-          text: "1,560&nbsp;nm laser for chip security evaluation by two-photon absorption. Design (optics, mechanics, simulations); complete control software: FR/EN interface, C and Python APIs, laser safety, board protocol rewritten in Rust; test reports, user manual, 3D renders, video and website." },
-        { track: "elec", tag: "Instrumentation", title: "Beam profiling and fiber coupling",
-          text: "Software for infrared and visible cameras, state-of-the-art ISO&nbsp;11146 measurements. What commercial beam profilers cannot do: from the measured beam, choose the coupling lens for a given fiber (539 lenses, 16 fibers, aberrations included), guide delay-line alignment, overlap two beams." }
-      ],
-      foundation: [
-        { track: "ia", tag: "Knowledge", title: "State-of-the-art scientific RAG",
-          text: "Agentic search over nearly 1,200 photonics publications: faithful equation extraction, page-level citations, quality evaluated on a reference query set. The knowledge base from which the simulation codes are built and validated." },
-        { track: "sim", tag: "Simulation", title: "Lasers and their physics, simulated and validated",
-          text: "Simulation library (Julia, CPU/GPU): nonlinear propagation, Yb and Er amplifiers, NALM oscillators, CPA, frequency conversion, laser–silicon interaction. Validated against the literature; it is used to design the lasers, and the lasers built are then compared against the simulation. Exposed to agents via MCP, validated version only." }
-      ],
-      production: { track: "prod", tag: "In service · November 2026", title: "SOFIA: fiber patch-cord production",
-        text: "One application replaces the workshop’s Excel workbook, from order to delivered cord: measurements, inspection, compliance, review, automatic test reports, statistics, after-sales.",
-        parts: [
-          ["ISO&nbsp;9001 traceability", "Every entry signed, measurements never overwritten, chained log, hashed files (SHA-256), frozen reports reviewed by a second person."],
-          ["Operations", "Multi-user, server-deployed, nightly backups; 3,000+ automated tests."],
-          ["AI", "Read-only MCP assistant to query orders, quality and traceability."]
-        ]}
-    },
     skills: [
-      { title: "Programming", items: skillLangs },
-      { title: "AI & infrastructure", items: ["vLLM", "Ollama", "llama.cpp", "Qwen", "Qdrant", "Agentic RAG", "RAG evaluation", "MCP", "ROCm / CUDA", "Proxmox / LXC", "Claude Code"] },
-      { title: "Tools", items: skillTools }
+      { title: "Languages & tools", items: skillLangs.concat(skillTools) },
+      { title: "AI & infrastructure", items: ["vLLM", "llama.cpp", "Qdrant", "Agentic RAG", "MCP", "Claude Code"] }
     ],
     education: [
       { title: "PhD in Thermal and Energy Engineering", org: "La Rochelle University", dates: "2012 – 2016" },
-      { title: "Master’s degree in Mechanics and Engineering", org: "University Bordeaux 1", dates: "2008 – 2010" },
-      { title: "Bachelor’s degree in Physics", org: "University Bordeaux 1", dates: "2005 – 2008" }
+      { title: "Master’s in Mechanics and Engineering", org: "University Bordeaux 1", dates: "2008 – 2010" }
     ],
-    teaching: { title: "Graduate Teaching Assistant", org: "La Rochelle University", dates: "2013 – 2015",
-      text: "Unit operations in bio-industries, industrial physics applied to biotechnologies, rigid body mechanics." },
-    languages: ["French — native", "English — fluent (2 years in the USA)"],
-    interests: ["Football (soccer)", "Running", "Cycling", "Competitive video games"]
+    languages: "Fluent English (two years in the USA), native French"
   };
 
   const CV = {};
@@ -684,7 +715,8 @@
   };
 
   const utils = Object.assign({}, CV);
-  window.CV_LANGS = { fr: Object.assign({}, shared, fr, utils), en: Object.assign({}, shared, en, utils) };
+  const communs = { revues, confsCitees };
+  window.CV_LANGS = { fr: Object.assign({}, shared, communs, fr, utils), en: Object.assign({}, shared, communs, en, utils) };
   window.CV = window.CV_LANGS.fr;
 })();
 </script>
@@ -692,22 +724,20 @@
   const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
   const pair = l => { const [a, b] = l.split(" — "); return `<div><b>${a}</b><span>${b}</span></div>`; };
 
+  /* Accroche affichée (boutons en haut de page, ou ?accroche=b dans l'adresse) */
+  let accroche = (new URLSearchParams(location.search).get("accroche") || "a").toLowerCase();
+
   function render(c) {
     const t = c.ui;
-    const openConfs = document.querySelector("details")?.open;
-    const pub = p => `<a class="pub" href="${c.doi(p)}" target="_blank" rel="noopener"><span class="y">${p.year}</span>
-      <span><span class="pt">${p.title}</span><span class="pa">${c.me(p.authors)}</span><span class="pv">${p.venue}${p.ref ? " · " + p.ref : ""}</span></span></a>`;
+    if (!(accroche in c.profiles)) accroche = "a";
 
     // Contour arrondi tracé 6 px autour de la photo, depuis le coin haut gauche, dans le sens des aiguilles d'une montre
     const cadre = "M25 1 H139 A24 24 0 0 1 163 25 V139 A24 24 0 0 1 139 163 H25 A24 24 0 0 1 1 139 V25 A24 24 0 0 1 25 1 Z";
-
-    const cp = c.cyclePillars;
-    const a = c.achievements;
-    const carte = (x, cls) => `<div class="rea-card${cls ? " " + cls : ""}" data-track="${x.track}"><p class="rea-tag">${x.tag}</p><h3>${x.title}</h3><p>${x.text}</p></div>`;
-    const card = (x, badge) => `<div class="step-card" data-track="${x.track}">
-      <div class="step-top"><h3><span class="num">${badge ?? x.id}</span>${x.title}</h3><span class="role">${x.role}</span></div>
-      <p class="kw-inline">${x.tags.join("<i>·</i>")}</p>
-    </div>`;
+    const lien = (url, texte) => `<a href="${url}" target="_blank" rel="noopener">${texte}</a>`;
+    const b = c.boucle;
+    const maillon = x => `<div class="rea-card maillon" data-track="${x.track}"><p class="rea-tag">${x.tag}</p><h3>${x.title}</h3><p>${x.text}</p></div>`;
+    const fleche = (track, double) => `<span class="fl${double ? " bi" : ""}" data-track="${track}" aria-hidden="true">${double ? "<i></i>" : ""}</span>`;
+    const m = b.maillons;
 
     document.getElementById("app").innerHTML = `
       <p class="eyebrow">CV · ${c.updated}</p>
@@ -715,69 +745,53 @@
         <div>
           <h1>${c.name}</h1>
           <p class="title">${t.role} · <b>${t.track1}</b> &amp; <i>${t.track2}</i></p>
-          <p class="profile">${c.profile}</p>
-          <p class="links"><a data-mail></a><a data-tel></a>${c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}<span>${c.location}</span></p>
+          <p class="profile">${c.profiles[accroche]}</p>
+          <p class="links"><a data-mail></a><a data-tel></a>${c.links.map(l => lien(l.url, l.label)).join("")}${c.scholar ? lien(c.scholar, "Google Scholar") : ""}<span>${c.location}</span></p>
         </div>
         <div class="portrait"><img src="${c.photo}" alt="${t.portrait} ${c.name}"><svg class="laser" viewBox="0 0 164 164" aria-hidden="true" focusable="false"><path class="trace" pathLength="100" d="${cadre}"/><path class="tete" pathLength="100" d="${cadre}"/></svg></div>
       </header>
 
       <div class="kpis">${c.stats.map(s => `<div class="kpi"><b>${s.value}</b><span>${s.unit ? s.unit + " " : ""}${s.label}</span></div>`).join("")}</div>
 
+      <section class="rea"><div class="titre"><h2>${b.titre}</h2></div>
+        <div class="boucle">
+          ${maillon(m[0])}${fleche(m[1].track)}${maillon(m[1])}${fleche(m[2].track, true)}${maillon(m[2])}${fleche(m[3].track)}${maillon(m[3])}
+        </div>
+        <div class="prises" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="agents"><b>${b.agents}</b><span>${b.rendu}</span><span>${b.construit}</span></div>
+        <div class="rea-card hors-boucle" data-track="${b.production.track}">
+          <div><p class="rea-tag">${b.production.tag}</p><h3>${b.production.title}</h3></div>
+          <p>${b.production.text}</p>
+        </div>
+      </section>
+
       <div class="cols">
         <div>
           <section><div class="titre"><h2>${t.experience}</h2></div>
             ${c.experience.map(e => `<article class="xp">
               <div class="poste"><div class="xp-head"><h3>${e.role}</h3><span class="dates">${e.dates}</span></div>
-              <p class="org">${e.org} · ${e.place}</p></div>
+              <p class="org">${e.org}${e.place ? " · " + e.place : ""}</p></div>
               ${e.groups.map(g => `<div class="grp" data-track="${g.track}">${g.label ? `<span class="chip">${g.label}</span>` : ""}${ul(g.items)}</div>`).join("")}
             </article>`).join("")}
           </section>
         </div>
         <div>
-          <section><div class="titre"><h2>${t.expertise}</h2></div>
-            <div class="cycle-outer">
-              ${card(cp[3], "●")}
-              <div class="step-conn out"><span class="sym">↑</span></div>
-              <div class="cycle-loop">
-                <div class="cycle-return" aria-hidden="true"><span>${t.relRet}</span></div>
-                ${card(cp[2])}
-                <div class="step-conn bi"><span class="sym">⇅</span><span>${t.relPhys}</span></div>
-                ${card(cp[1])}
-                <div class="step-conn"><span class="sym">↑</span></div>
-                ${card(cp[0])}
-              </div>
-            </div>
-          </section>
           <section class="stack"><div class="titre"><h2>${t.stack}</h2></div>
             ${c.skills.map(s => `<div class="skill"><h4>${s.title}</h4><div class="tags">${s.items.map(i => `<span>${i}</span>`).join("")}</div></div>`).join("")}
           </section>
+          <section><div class="titre"><h2>${t.publications}</h2></div>
+            <div class="list">
+              <div><b>${t.pubRevues}</b><span>${c.revues}</span></div>
+              <div><b>${t.pubConfs}</b><span>${c.confsCitees}</span></div>
+              <div><span>${t.pubFull} ${lien(c.pagePublications, t.pubLien)}</span></div>
+            </div>
+          </section>
           <section><div class="titre"><h2>${t.education}</h2></div>
             <div class="list">${c.education.map(e => `<div><b>${e.title}</b><span>${e.org} · ${e.dates}</span></div>`).join("")}
-              <div><b>${c.teaching.title}${t.teachingSuffix ? " " + t.teachingSuffix : ""}</b><span>${c.teaching.org} · ${c.teaching.dates}</span></div></div>
-          </section>
-          <section><div class="titre"><h2>${t.misc}</h2></div>
-            <div class="list">${c.languages.map(pair).join("")}<div><span>${c.interests.join(" · ")}</span></div></div>
+              <div><span>${c.languages}</span></div></div>
           </section>
         </div>
-      </div>
-
-      <section class="rea"><div class="titre"><h2>${t.achievements}</h2></div>
-        <div class="rea-grid">
-          <p class="rea-bloc rd">${a.rd}</p>
-          ${carte(a.cards[0], "rea-r1")}${carte(a.cards[1], "rea-r2")}
-          <span class="rea-up u1" aria-hidden="true"></span><span class="rea-up u2" aria-hidden="true"></span>
-          <div class="rea-socle"><p class="rea-socle-titre">${a.base}</p>${carte(a.foundation[0])}<span class="rea-fl" aria-hidden="true"></span>${carte(a.foundation[1])}</div>
-          <span class="rea-sep" aria-hidden="true"></span>
-          <p class="rea-bloc prod">${a.prod}</p>
-          <div class="rea-card rea-p" data-track="${a.production.track}"><p class="rea-tag">${a.production.tag}</p><h3>${a.production.title}</h3><p>${a.production.text}</p>${a.production.parts.map(([k, v]) => `<p class="rea-k">${k}</p><p>${v}</p>`).join("")}</div>
-        </div>
-      </section>
-
-      <section><div class="titre"><h2>${t.publications} · ${t.journals}</h2></div>
-        <div class="pubs">${c.articles.map(pub).join("")}</div>
-        <details${openConfs ? " open" : ""}><summary>${t.confs(c.conferences.length)}<span class="print-only"> — ${t.confsPrint}</span></summary>
-          <div class="pubs">${c.conferences.map(pub).join("")}</div></details>
-      </section>`;
+      </div>`;
     animer(document.getElementById("app"));
   }
 
@@ -790,12 +804,12 @@
   let premierRendu = true, observateur = null;
 
   function compter(b) {
-    const fin = +b.dataset.final, t0 = performance.now(), duree = 900;
+    const fin = +b.dataset.final.replace(/[^0-9]/g, ""), t0 = performance.now(), duree = 900;
     const pas = t => {
       if (!b.isConnected || b.dataset.fini) return;
       const k = Math.min(1, (t - t0) / duree);
       b.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(pas); else b.dataset.fini = "1";
+      if (k < 1) requestAnimationFrame(pas); else { b.dataset.fini = "1"; b.textContent = b.dataset.final; }
     };
     requestAnimationFrame(pas);
   }
@@ -809,7 +823,7 @@
 
   function animer(app) {
     observateur?.disconnect();
-    const blocs = [...app.querySelectorAll(".kpis, .titre, .xp, .cycle-outer, .rea-card, .skill, .list > div, .pub")]
+    const blocs = [...app.querySelectorAll(".kpis, .titre, .xp, .rea-card, .fl, .prises, .agents, .skill, .list > div")]
       .filter(el => !el.closest("details"));   // la liste repliée des conférences s’affiche sans animation
     blocs.forEach(el => {
       el.classList.add("reveal");
@@ -839,6 +853,18 @@
   }
 
   CV.boot(render);
+
+  /* Choix de l'accroche : la page est redessinée avec le texte choisi */
+  const boutonsAccroche = document.querySelectorAll("[data-accroche]");
+  const marquerAccroche = () => boutonsAccroche.forEach(b => b.setAttribute("aria-pressed", b.dataset.accroche === accroche));
+  boutonsAccroche.forEach(b => b.addEventListener("click", () => {
+    accroche = b.dataset.accroche;
+    marquerAccroche();
+    const c = CV_LANGS[document.documentElement.lang];
+    render(c);
+    c.fillContact();
+  }));
+  marquerAccroche();
 
   /* Bouton PDF — même principe que la première version du CV : conseils d'impression,
      puis impression du CV seul dans une page cachée, une fois les polices et la photo chargées. */
