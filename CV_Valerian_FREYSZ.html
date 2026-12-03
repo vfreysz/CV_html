@@ -746,7 +746,7 @@
           <h1>${c.name}</h1>
           <p class="title">${t.role} · <b>${t.track1}</b> &amp; <i>${t.track2}</i></p>
           <p class="profile">${c.profiles[accroche]}</p>
-          <p class="links"><a data-mail></a><a data-tel></a>${c.links.map(l => lien(l.url, l.label)).join("")}${c.scholar ? lien(c.scholar, "Google Scholar") : ""}<span>${c.location}</span></p>
+          <p class="links"><a href="https://vfreysz.github.io/CV_html/CV_Valerian_FREYSZ_complet.html">${c.lang === "fr" ? "CV détaillé" : "detailed résumé"}</a><a data-mail></a><a data-tel></a>${c.links.map(l => lien(l.url, l.label)).join("")}${c.scholar ? lien(c.scholar, "Google Scholar") : ""}<span>${c.location}</span></p>
         </div>
         <div class="portrait"><img src="${c.photo}" alt="${t.portrait} ${c.name}"><svg class="laser" viewBox="0 0 164 164" aria-hidden="true" focusable="false"><path class="trace" pathLength="100" d="${cadre}"/><path class="tete" pathLength="100" d="${cadre}"/></svg></div>
       </header>

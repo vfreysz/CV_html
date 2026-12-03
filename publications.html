@@ -713,7 +713,7 @@
         <div>
           <h1>${c.name}</h1>
           <p class="title">${c.stats[1].value} ${c.stats[1].label} · ${c.stats[2].value} ${c.stats[2].label}</p>
-          <p class="links">${lien("CV_Valerian_FREYSZ.html", "CV")}${lien("CV_Valerian_FREYSZ_complet.html", c.lang === "fr" ? "CV détaillé" : "detailed résumé")}${c.links.map(l => lien(l.url, l.label)).join("")}</p>
+          <p class="links">${lien("https://vfreysz.github.io/CV_html/CV_Valerian_FREYSZ.html", c.lang === "fr" ? "CV en une page" : "one-page résumé")}${lien("https://vfreysz.github.io/CV_html/CV_Valerian_FREYSZ_complet.html", c.lang === "fr" ? "CV détaillé" : "detailed résumé")}${c.links.map(l => lien(l.url, l.label)).join("")}</p>
         </div>
       </header>
 
